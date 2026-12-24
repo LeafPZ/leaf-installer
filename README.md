@@ -9,7 +9,7 @@
 </h1>
 
 ![License](https://img.shields.io/github/license/LeafPZ/leaf-installer?label=License)
-![Gradle version](https://img.shields.io/badge/Gradle-9.7.1-teal?logo=gradle)
+![Gradle version](https://img.shields.io/badge/Gradle-9.9.4-teal?logo=gradle)
 ![Build status](https://github.com/LeafPZ/leaf-installer/actions/workflows/build.yml/badge.svg?branch=main&label=build)
 ![Downloads](https://img.shields.io/github/downloads/LeafPZ/leaf-installer/total?label=Downloads)
 ![Code Size](https://img.shields.io/github/languages/code-size/LeafPZ/leaf-installer?label=Code%20Size)
