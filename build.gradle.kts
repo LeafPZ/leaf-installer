@@ -37,7 +37,10 @@ dependencies {
     implementation(libs.commons.collections)
     implementation(libs.flatlaf)
 
-    testImplementation(libs.junit)
+    testImplementation(platform(libs.junit.bom))
+    testImplementation(libs.junit.api)
+    testRuntimeOnly(libs.junit.engine)
+    testRuntimeOnly(libs.junit.platform.launcher)
 }
 
 base {
@@ -73,6 +76,10 @@ tasks.shadowJar {
     }
 
     archiveClassifier.set("")
+}
+
+tasks.test {
+    useJUnitPlatform()
 }
 
 tasks.publish {

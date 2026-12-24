@@ -33,10 +33,15 @@
 
 package dev.aoqia.leaf.installer.test;
 
-import org.junit.Assert;
-import org.junit.Test;
+import org.junit.jupiter.api.Test;
 
 import dev.aoqia.leaf.installer.util.ArgumentParser;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class ArgumentTests {
     @Test
@@ -44,38 +49,39 @@ public class ArgumentTests {
         String[] args = new String[] { "command", "-debug", "-cachedir=C:\\SomePath\\SomeFolder", "-novoip" };
         ArgumentParser handler = ArgumentParser.create(args);
 
-        Assert.assertTrue(handler.has("debug"));
-        Assert.assertEquals("C:\\SomePath\\SomeFolder", handler.get("cachedir"));
+        assertTrue(handler.has("debug"));
+        assertEquals("C:\\SomePath\\SomeFolder", handler.get("cachedir"));
 
-        Assert.assertEquals("World", handler.getOrDefault("arg3", () -> "World"));
+        assertEquals("World", handler.getOrDefault("arg3", () -> "World"));
 
-        Assert.assertTrue(handler.has("novoip"));
-        Assert.assertFalse(handler.has("aitest"));
+        assertTrue(handler.has("novoip"));
+        assertFalse(handler.has("aitest"));
 
-        Assert.assertEquals("command", handler.getCommand().get());
+        assertTrue(handler.getCommand().isPresent());
+        assertEquals("command", handler.getCommand().get());
     }
 
-    @Test(expected = IllegalArgumentException.class)
+    @Test
     public void testBadArgs() {
-        ArgumentParser.create(new String[] { "-arg1=Hello", "-arg1" });
+        assertThrows(IllegalArgumentException.class,
+            () -> ArgumentParser.create(new String[] { "-arg1=Hello", "-arg1" }));
     }
 
     @Test
     public void testCommands() {
-        Assert.assertTrue(ArgumentParser.create(new String[] { "command", "-arg1=Hello" }).getCommand().isPresent());
-        Assert.assertEquals(ArgumentParser.create(new String[] { "command", "-arg1=Hello" }).getCommand().get(),
-            "command");
+        assertTrue(ArgumentParser.create(new String[] { "command", "-arg1=Hello" }).getCommand().isPresent());
+        assertEquals("command", ArgumentParser.create(new String[] { "command", "-arg1=Hello" }).getCommand().get());
 
-        Assert.assertFalse(ArgumentParser.create(new String[] { "-arg1=Hello" }).getCommand().isPresent());
+        assertFalse(ArgumentParser.create(new String[] { "-arg1=Hello" }).getCommand().isPresent());
     }
 
     @Test
     public void testNullArg() {
-        Assert.assertNull(ArgumentParser.create(new String[] { "-arg1" }).get("arg1"));
+        assertNull(ArgumentParser.create(new String[] { "-arg1" }).get("arg1"));
     }
 
     @Test
     public void testUnknownArg() {
-        Assert.assertNull(ArgumentParser.create(new String[] { "-arg1=Hello" }).get("arg2"));
+        assertNull(ArgumentParser.create(new String[] { "-arg1=Hello" }).get("arg2"));
     }
 }
