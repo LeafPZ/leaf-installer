@@ -13,7 +13,6 @@
 ![Build status](https://github.com/LeafPZ/leaf-installer/actions/workflows/build.yml/badge.svg?branch=main&label=build)
 ![Downloads](https://img.shields.io/github/downloads/LeafPZ/leaf-installer/total?label=Downloads)
 ![Code Size](https://img.shields.io/github/languages/code-size/LeafPZ/leaf-installer?label=Code%20Size)
-![Maven status](https://img.shields.io/website?url=https%3A%2F%2Fmaven.aoqia.dev%2F&label=Maven)
 
 </div>
 
