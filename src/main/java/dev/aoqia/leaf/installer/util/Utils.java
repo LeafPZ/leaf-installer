@@ -172,7 +172,7 @@ public class Utils {
     }
 
     public static <T> T deserializeJson(String str, Class<T> clazz) throws IOException {
-        return deserializeJson(str.getBytes(), clazz);
+        return deserializeJson(str.getBytes(StandardCharsets.UTF_8), clazz);
     }
 
     public static Path getClientGamePath() {
